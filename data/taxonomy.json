@@ -1,0 +1,50 @@
+{
+  "room_types": [
+    { "slug": "phong_khach", "name": "Phòng khách" },
+    { "slug": "phong_ngu", "name": "Phòng ngủ" },
+    { "slug": "bep", "name": "Bếp / Phòng ăn" },
+    { "slug": "goc_lam_viec", "name": "Góc làm việc" }
+  ],
+  "styles": [
+    { "slug": "minimalist", "name": "Tối giản (Minimalist)" },
+    { "slug": "scandinavian", "name": "Scandinavian" },
+    { "slug": "japandi", "name": "Japandi" },
+    { "slug": "indochine", "name": "Indochine" },
+    { "slug": "modern", "name": "Hiện đại (Modern)" },
+    { "slug": "vintage", "name": "Vintage" }
+  ],
+  "categories": [
+    { "slug": "den-trang-tri", "name": "Đèn trang trí" },
+    { "slug": "tranh-treo-tuong", "name": "Tranh treo tường" },
+    { "slug": "tham-trai-san", "name": "Thảm trải sàn" },
+    { "slug": "goi-tua", "name": "Gối tựa & Vải decor" },
+    { "slug": "binh-hoa", "name": "Bình hoa & Đồ gốm" },
+    { "slug": "ke-trang-tri", "name": "Kệ trang trí" },
+    { "slug": "guong-decor", "name": "Gương decor" },
+    { "slug": "cay-chau-canh", "name": "Cây & Chậu decor" },
+    { "slug": "ban-phu", "name": "Bàn phụ / Đôn decor" },
+    { "slug": "phu-kien-khac", "name": "Phụ kiện decor khác" }
+  ],
+  "color_tones": [
+    { "slug": "trang-kem", "name": "Trắng / Kem", "hex": "#F5F2EB" },
+    { "slug": "be-cat", "name": "Be / Cát", "hex": "#D8C7B2" },
+    { "slug": "go-sang", "name": "Gỗ sáng", "hex": "#C9A97E" },
+    { "slug": "go-toi", "name": "Gỗ tối / Nâu", "hex": "#5D4037" },
+    { "slug": "xam", "name": "Xám", "hex": "#8C9196" },
+    { "slug": "den", "name": "Đen", "hex": "#222222" },
+    { "slug": "xanh-sage", "name": "Xanh rêu / Sage", "hex": "#7C8E74" },
+    { "slug": "terracotta", "name": "Nâu đất / Terracotta", "hex": "#C06C52" },
+    { "slug": "xanh-navy", "name": "Xanh dương / Navy", "hex": "#2C3E50" },
+    { "slug": "vang-dong", "name": "Vàng / Đồng", "hex": "#C8A45D" }
+  ],
+  "materials": [
+    { "slug": "go-tu-nhien", "name": "Gỗ tự nhiên" },
+    { "slug": "go-cong-nghiep", "name": "Gỗ công nghiệp" },
+    { "slug": "kim-loai", "name": "Kim loại" },
+    { "slug": "gom-su", "name": "Gốm / Sứ" },
+    { "slug": "vai-lanh", "name": "Vải lanh / Cotton" },
+    { "slug": "may-tre", "name": "Mây tre / Cói" },
+    { "slug": "kinh-thuy-tinh", "name": "Kính / Thủy tinh" },
+    { "slug": "da-xi-mang", "name": "Đá / Xi măng" }
+  ]
+}

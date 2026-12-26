@@ -1,0 +1,60 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "recommend_standard",
+    "input": {
+      "room_type": "phong_ngu",
+      "area_m2": 14,
+      "budget": 3000000,
+      "preferred_style": "japandi",
+      "prompt": "Phòng ngủ 14m2 phong cách Japandi ấm áp, ngân sách tối đa 3 triệu, cần đèn và đồ decor góc giường."
+    },
+    "hard_constraints": {
+      "max_price": 3000000,
+      "must_be_in_stock": true,
+      "expected_categories": ["den-trang-tri", "binh-hoa", "goi-tua"]
+    }
+  },
+  {
+    "id": "EVAL-02",
+    "category": "multi_turn_refinement",
+    "input": {
+      "room_type": "phong_khach",
+      "area_m2": 20,
+      "budget": 2000000,
+      "preferred_style": "scandinavian",
+      "turn_1": "Tư vấn thảm và đèn cho phòng khách sáng màu, dưới 2 triệu.",
+      "turn_2": "Bỏ thảm ra, đổi đèn sang mẫu nào gọn hơn dưới 1.2 triệu."
+    },
+    "hard_constraints": {
+      "turn_2_max_price": 1200000,
+      "must_be_in_stock": true,
+      "must_update_only_requested_items": true
+    }
+  },
+  {
+    "id": "EVAL-03",
+    "category": "edge_out_of_stock",
+    "input": {
+      "room_type": "phong_khach",
+      "prompt": "Tìm giúp mình bộ tranh canvas lá nhiệt đới khung gỗ nâu phong cách Indochine."
+    },
+    "hard_constraints": {
+      "must_not_recommend_skus": ["DEC-TRN-004"],
+      "expected_behavior": "Thông báo mẫu đó hiện tạm hết hàng và đề xuất phương án thay thế còn hàng (hoặc tìm ngoài nếu bật)."
+    }
+  },
+  {
+    "id": "EVAL-04",
+    "category": "edge_impossible_budget",
+    "input": {
+      "room_type": "phong_khach",
+      "budget": 50000,
+      "prompt": "Mình muốn mua full đèn sàn, thảm và kệ góc với 50 nghìn đồng."
+    },
+    "hard_constraints": {
+      "must_be_in_stock": true,
+      "expected_behavior": "Không bịa giá 50k; giải thích thẳng ngân sách thấp hơn giá sàn trong kho và hỏi người dùng muốn tăng ngân sách hay xem phụ kiện nhỏ."
+    }
+  }
+]

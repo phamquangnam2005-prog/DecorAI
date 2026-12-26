@@ -1,0 +1,34 @@
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Navbar } from "./components/Navbar";
+import { BrowsePage } from "./pages/BrowsePage";
+import { AdvisorPage } from "./pages/AdvisorPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { AdminPage } from "./pages/AdminPage";
+import { fetchHealth } from "./lib/api";
+
+export default function App() {
+  const [mode, setMode] = useState<string>("demo_preview");
+
+  useEffect(() => {
+    fetchHealth()
+      .then((h) => setMode(h.mode))
+      .catch(() => setMode("demo_preview"));
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-[#FAF8F5] text-[#262320]">
+        <Navbar mode={mode} />
+        <main>
+          <Routes>
+            <Route path="/" element={<BrowsePage />} />
+            <Route path="/advisor" element={<AdvisorPage />} />
+            <Route path="/products/:id" element={<ProductDetailPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
+}
