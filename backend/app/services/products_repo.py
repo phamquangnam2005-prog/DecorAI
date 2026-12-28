@@ -51,24 +51,24 @@ def list_products_unified(
     room_type: Optional[str] = None,
     max_price: Optional[int] = None,
     in_stock_only: bool = False,
+    include_inactive: bool = False,
 ) -> tuple[str, List[ProductOut]]:
     if db is None:
         items = list(DEMO_PRODUCTS)
         mode = "demo"
     else:
         try:
-            stmt = (
-                select(Product)
-                .where(Product.is_active.is_(True))
-                .options(
-                    selectinload(Product.category),
-                    selectinload(Product.color),
-                    selectinload(Product.material),
-                    selectinload(Product.styles),
-                    selectinload(Product.images),
-                    selectinload(Product.variants),
-                )
+            stmt = select(Product).options(
+                selectinload(Product.category),
+                selectinload(Product.color),
+                selectinload(Product.material),
+                selectinload(Product.styles),
+                selectinload(Product.images),
+                selectinload(Product.variants),
             )
+            if not include_inactive:
+                stmt = stmt.where(Product.is_active.is_(True))
+            stmt = stmt.order_by(Product.created_at.desc())
             rows = db.scalars(stmt).all()
             items = [product_to_schema(r) for r in rows]
             mode = "database"

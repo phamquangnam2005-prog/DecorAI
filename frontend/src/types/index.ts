@@ -119,3 +119,72 @@ export interface HealthResponse {
   gemini_configured: boolean;
   mode: string;
 }
+
+export interface AuthUser {
+  id: string;
+  full_name: string;
+  email: string;
+  role: "admin" | "staff" | "customer" | string;
+  auth_provider?: string;
+  avatar_url?: string | null;
+}
+
+export interface AuthProvidersResponse {
+  google: { enabled: boolean; client_id?: string | null };
+  facebook: { enabled: boolean; client_id?: string | null };
+}
+
+export interface AuthResponse {
+  access_token: string;
+  token_type: string;
+  user: AuthUser;
+}
+
+export interface ProductCreatePayload {
+  sku: string;
+  name: string;
+  category_slug: string;
+  style_slugs: string[];
+  room_types: string[];
+  color_slug?: string | null;
+  material_slug?: string | null;
+  dimensions?: string | null;
+  price: number;
+  stock_qty: number;
+  image_url?: string | null;
+  source_name?: string | null;
+  external_url?: string | null;
+  rating?: number | null;
+  reviews_count?: number | null;
+  description: string;
+}
+
+export interface ProductUpdatePayload {
+  name?: string;
+  category_slug?: string;
+  style_slugs?: string[];
+  room_types?: string[];
+  color_slug?: string | null;
+  material_slug?: string | null;
+  dimensions?: string | null;
+  price?: number;
+  image_url?: string | null;
+  source_name?: string | null;
+  external_url?: string | null;
+  rating?: number | null;
+  reviews_count?: number | null;
+  description?: string;
+  is_active?: boolean;
+}
+
+export interface InventoryTx {
+  id: string;
+  sku: string;
+  product_name: string;
+  tx_type: "IN" | "OUT" | "ADJUST";
+  quantity_change: number;
+  balance_after: number;
+  note?: string | null;
+  created_by_email?: string | null;
+  created_at: string;
+}

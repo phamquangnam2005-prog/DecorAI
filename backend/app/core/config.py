@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
+    # OAuth (Google / Facebook) — để trống nếu chưa đăng ký App Client ID
+    GOOGLE_CLIENT_ID: str = ""
+    FACEBOOK_APP_ID: str = ""
+    FACEBOOK_APP_SECRET: str = ""
+
     # Supabase Storage
     SUPABASE_URL: str = ""
     SUPABASE_SERVICE_ROLE_KEY: str = ""
@@ -62,6 +67,19 @@ class Settings(BaseSettings):
     @property
     def is_ai_configured(self) -> bool:
         return bool(self.GEMINI_API_KEY and self.GEMINI_CHAT_MODEL)
+
+    @property
+    def is_google_oauth_enabled(self) -> bool:
+        return bool(self.GOOGLE_CLIENT_ID and self.GOOGLE_CLIENT_ID.strip())
+
+    @property
+    def is_facebook_oauth_enabled(self) -> bool:
+        return bool(
+            self.FACEBOOK_APP_ID
+            and self.FACEBOOK_APP_ID.strip()
+            and self.FACEBOOK_APP_SECRET
+            and self.FACEBOOK_APP_SECRET.strip()
+        )
 
 
 settings = Settings()

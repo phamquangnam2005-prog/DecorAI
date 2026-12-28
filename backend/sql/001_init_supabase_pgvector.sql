@@ -28,6 +28,9 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash   TEXT NOT NULL,
     role            VARCHAR(20) NOT NULL DEFAULT 'customer'
                     CHECK (role IN ('admin', 'staff', 'customer')),
+    auth_provider   VARCHAR(30) NOT NULL DEFAULT 'local',
+    provider_user_id VARCHAR(255),
+    avatar_url      TEXT,
     is_active       BOOLEAN NOT NULL DEFAULT TRUE,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()

@@ -5,7 +5,8 @@ from pydantic import BaseModel, EmailStr, Field
 
 # ---------- Auth ----------
 class LoginRequest(BaseModel):
-    email: EmailStr
+    # Dùng str thay vì EmailStr để chấp nhận cả tài khoản nội bộ/demo như *.local
+    email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=6)
 
 
@@ -20,12 +21,32 @@ class UserOut(BaseModel):
     full_name: str
     email: str
     role: str
+    auth_provider: str = "local"
+    avatar_url: Optional[str] = None
 
 
 class AuthResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
+
+
+class OAuthGoogleRequest(BaseModel):
+    credential: str = Field(min_length=20, description="Google ID token (credential) từ Google Identity Services")
+
+
+class OAuthFacebookRequest(BaseModel):
+    access_token: str = Field(min_length=20, description="Facebook user access_token từ Facebook Login SDK")
+
+
+class OAuthProviderStatus(BaseModel):
+    enabled: bool
+    client_id: Optional[str] = None
+
+
+class AuthProvidersResponse(BaseModel):
+    google: OAuthProviderStatus
+    facebook: OAuthProviderStatus
 
 
 # ---------- Taxonomy ----------
@@ -94,11 +115,46 @@ class ProductCreateRequest(BaseModel):
     description: str = ""
 
 
+class ProductUpdateRequest(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=2, max_length=255)
+    category_slug: Optional[str] = None
+    style_slugs: Optional[List[str]] = None
+    room_types: Optional[List[str]] = None
+    color_slug: Optional[str] = None
+    material_slug: Optional[str] = None
+    dimensions: Optional[str] = None
+    price: Optional[int] = Field(default=None, ge=0)
+    image_url: Optional[str] = None
+    source_name: Optional[str] = None
+    external_url: Optional[str] = None
+    rating: Optional[float] = Field(default=None, ge=0, le=5)
+    reviews_count: Optional[int] = Field(default=None, ge=0)
+    description: Optional[str] = None
+    is_active: Optional[bool] = None
+
+
 class InventoryTxRequest(BaseModel):
     sku: str
     tx_type: Literal["IN", "OUT", "ADJUST"]
-    quantity: int = Field(gt=0)
+    quantity: int = Field(ge=0)
     note: Optional[str] = None
+
+
+class InventoryTxOut(BaseModel):
+    id: str
+    sku: str
+    product_name: str
+    tx_type: str
+    quantity_change: int
+    balance_after: int
+    note: Optional[str] = None
+    created_by_email: Optional[str] = None
+    created_at: str
+
+
+class UploadImageResponse(BaseModel):
+    path: str
+    image_url: str
 
 
 # ---------- AI Advisor (khớp docs/01_ai_advisor_contract.md) ----------
