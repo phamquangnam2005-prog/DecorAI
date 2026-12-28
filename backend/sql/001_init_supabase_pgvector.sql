@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_users_updated_at ON users;
 CREATE TRIGGER trg_users_updated_at
     BEFORE UPDATE ON users
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -97,6 +98,7 @@ CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
 CREATE INDEX IF NOT EXISTS idx_products_active ON products(is_active);
 CREATE INDEX IF NOT EXISTS idx_products_room_types ON products USING GIN(room_types);
 
+DROP TRIGGER IF EXISTS trg_products_updated_at ON products;
 CREATE TRIGGER trg_products_updated_at
     BEFORE UPDATE ON products
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -137,6 +139,7 @@ CREATE INDEX IF NOT EXISTS idx_variants_product ON product_variants(product_id);
 CREATE INDEX IF NOT EXISTS idx_variants_price ON product_variants(price);
 CREATE INDEX IF NOT EXISTS idx_variants_stock ON product_variants(stock_qty);
 
+DROP TRIGGER IF EXISTS trg_variants_updated_at ON product_variants;
 CREATE TRIGGER trg_variants_updated_at
     BEFORE UPDATE ON product_variants
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -181,6 +184,7 @@ CREATE TABLE IF NOT EXISTS knowledge_documents (
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_kb_docs_updated_at ON knowledge_documents;
 CREATE TRIGGER trg_kb_docs_updated_at
     BEFORE UPDATE ON knowledge_documents
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -258,6 +262,7 @@ CREATE TABLE IF NOT EXISTS chat_sessions (
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_chat_sessions_updated_at ON chat_sessions;
 CREATE TRIGGER trg_chat_sessions_updated_at
     BEFORE UPDATE ON chat_sessions
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -288,6 +293,7 @@ CREATE TABLE IF NOT EXISTS design_boards (
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_design_boards_updated_at ON design_boards;
 CREATE TRIGGER trg_design_boards_updated_at
     BEFORE UPDATE ON design_boards
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
